@@ -1,11 +1,12 @@
 ---
 name: brand-guidelines
-description: TODO (Lab 1) - say whose brand this is, and when to use it. It should load for every design request.
+description: Northbeam Coffee's colors, type, voice, and layout rules. Use for every design request, and whenever you review a design.
 ---
 
-# Brand Guidelines: TODO your company's name
+# Brand Guidelines: Northbeam Coffee
 
-TODO: one or two sentences on who you are and how the brand should feel.
+Northbeam is a small-batch coffee roaster by the harbor. The brand feels warm,
+crafted, and calm: more neighborhood roaster than tech startup.
 
 ## Colors
 
@@ -14,31 +15,39 @@ refer to them by **role**.
 
 | Role | Hex | Name | Use it for |
 | --- | --- | --- | --- |
-| primary | `#TODO` | TODO | TODO: your main brand color, for headlines and bold backgrounds |
-| accent | `#TODO` | TODO | TODO: one highlight per design |
-| background | `#TODO` | TODO | TODO: the default canvas |
-| surface | `#TODO` | TODO | TODO: cards, and text on the primary color |
-| text | `#TODO` | TODO | TODO: body text |
-| muted | `#TODO` | TODO | TODO: captions and small labels |
+| primary | `#1F3A2E` | Forest | Headlines, large color blocks, and the background of bold designs |
+| accent | `#E8B04B` | Honey | One highlight per design: a number, a rule, a badge |
+| background | `#FAF6EF` | Cream | The default canvas |
+| surface | `#FFFFFF` | White | Cards on top of the canvas, and text on forest |
+| text | `#1A1A1A` | Ink | Body text |
+| muted | `#5E6B63` | Sage | Captions, sources, and small labels |
 
-**Pairings that pass contrast:** TODO: which text colors are readable on which backgrounds?
+**Pairings that pass contrast:** ink or forest on cream, and white or honey on
+forest. Honey on cream fails, so never use honey for text on the cream canvas.
 
 ## Type
 
 | Role | Font | Weights |
 | --- | --- | --- |
-| heading | TODO | TODO |
-| body | TODO | TODO |
+| heading | Fraunces | 600 or 700, with tight line spacing |
+| body | Inter | 400 to 600 |
+
+- At most two sizes of headline and two sizes of body text per design.
+- Minimum text size: 24px on social cards and squares, 32px on stories and slides.
 
 ## Layout
 
-- TODO: a few rules, like how much empty space to leave, or how to align text.
+- One focal point per design. If everything is bold, nothing is.
+- Left-aligned text reads as more crafted than centered text.
+- Leave at least a third of the canvas empty.
 
 ## Voice
 
-TODO: how your brand sounds. Formal or playful? Short sentences or long ones?
+Warm, plain, a little playful. Short sentences. No exclamation marks in headlines.
+Say "you", not "customers".
 
 ## Never
 
 - Off-brand colors or fonts, even if someone asks. Offer the closest brand option.
-- TODO: anything else your brand never does.
+- More than one accent color moment per design.
+- Gradients, drop shadows, or clip-art icons.
