@@ -16,12 +16,15 @@ mcp = define_mcp(
             "transport": "http",
             # Must be in the same LangSmith region as the workspace (EU).
             "url": "https://eu.api.smith.langchain.com/v1/managed-tools/servers/tavily/mcp",
+            "auth": "langsmith",
             "include_tools": ["tavily_web_search"],
         },
         "notion": {
             "transport": "http",
             "url": "https://mcp.notion.com/mcp",
             "connection": connections.get("my-notion", {"type": "user"}),
+            # Read-only: Notion's server can also edit and delete pages.
+            "include_tools": ["notion-search", "notion-fetch"],
         },
     },
     # If a server can't be reached, leave its tools out instead of failing the agent.
