@@ -2,6 +2,10 @@
 
 Declared schedules run as the agent, not as a person, so this uses data the
 agent owns (get_weekly_metrics), not anyone's Notion.
+
+Every run shares one persistent thread, so the agent can see the cards it made
+in earlier weeks. `mda deploy` creates that thread from the agent's name and this
+file's name, so renaming this file starts a new, empty thread.
 """
 
 from managed_deepagents import define_schedule
@@ -12,6 +16,10 @@ schedule = define_schedule(
     prompt=(
         "Make this week's stats card. Call get_weekly_metrics, pick the two most "
         "interesting numbers, and make a social-card named weekly-stats. Show the "
-        "change from last week."
+        "change from last week. Your earlier weekly cards, if any, are in this "
+        "conversation. Compare with the most recent one: in your reply, say which "
+        "numbers it featured and how they have moved since. If there isn't one, "
+        "say this is the first."
     ),
+    thread={"mode": "persistent"},
 )
