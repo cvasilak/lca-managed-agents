@@ -2,9 +2,10 @@
 
 - publish_design: posts a finished design's PNG to a public Slack channel. It's
   listed in `interrupt_on` (Lab 1), so a person approves every publish.
-- share_scheduled_card: posts the weekly card's PNG to the request channel. A
-  declared schedule has no Slack thread to reply in, so upload_files isn't
-  available to it. The channel is fixed, so the model can't pick another one.
+- post_draft: posts a PNG to the request channel from runs that didn't start in
+  Slack: the weekly schedule and incoming reviews. They have no Slack thread to
+  reply in, so upload_files isn't available to them. The channel is fixed, so the
+  model can't pick another one.
 - choose_concept: an agent-owned interrupt. It posts its own Slack message with a
   button per concept, then pauses the run until someone clicks. interrupt_on can
   only show Approve and Reject, so a choice needs its own buttons.
@@ -69,21 +70,23 @@ async def publish_design(name: str, caption: str, runtime: ManagedDeepAgentRunti
 
 
 @tool(parse_docstring=True)
-async def share_scheduled_card(name: str, runtime: ManagedDeepAgentRuntime) -> str:
-    """Post a finished card's PNG to the team's request channel from a scheduled run.
+async def post_draft(name: str, runtime: ManagedDeepAgentRuntime, note: str | None = None) -> str:
+    """Post a finished design's PNG to the team's request channel, as a draft.
 
-    Only for scheduled runs that ask for it. In a Slack conversation, use upload_files.
+    Only for scheduled runs and incoming events that ask for it. In a Slack
+    conversation, use upload_files.
 
     Args:
         name: The design's name, like "weekly-stats". Its PNG must be at /workspace/out/<name>.png.
+        note: Optional short text to post with the PNG, like where the content came from.
     """
-    if runtime.channel is not None:
+    if runtime.channel is not None and runtime.channel.provider == "slack":
         return "This is a Slack conversation. Attach the PNG with upload_files instead."
     channel_id = os.environ.get("REQUEST_SLACK_CHANNEL_ID")
     if not channel_id:
         return "REQUEST_SLACK_CHANNEL_ID isn't set, so the PNG wasn't posted."
 
-    error = await post_png(name, channel_id, runtime)
+    error = await post_png(name, channel_id, runtime, note)
     return error or f"Posted {name} to the request channel."
 
 

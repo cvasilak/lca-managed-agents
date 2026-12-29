@@ -7,7 +7,7 @@ Every run shares one persistent thread, so the agent can see the cards it made
 in earlier weeks. `mda deploy` creates that thread from the agent's name and this
 file's name, so renaming this file starts a new, empty thread.
 
-The PNG is posted by share_scheduled_card, and auto_post then posts the reply's
+The PNG is posted by post_draft, and auto_post then posts the reply's
 text to the same channel (Lab 3 stretch goal). Schedules are read at deploy time
 and can't read .env, so keep this ID the same as REQUEST_SLACK_CHANNEL_ID.
 """
@@ -23,7 +23,7 @@ schedule = define_schedule(
         "change from last week. Your earlier weekly cards, if any, are in this "
         "conversation. Compare with the most recent one: in your reply, say which "
         "numbers it featured and how they have moved since. If there isn't one, "
-        "say this is the first. Once the PNG is final, call share_scheduled_card "
+        "say this is the first. Once the PNG is final, call post_draft "
         "once to post it to Slack. If that fails, say why in your reply."
     ),
     thread={"mode": "persistent"},
