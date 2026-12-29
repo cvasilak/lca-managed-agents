@@ -1,0 +1,12 @@
+[server]
+# The app has no sign-in and acts as you, so only this machine can open it.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#1F3A2E"
+backgroundColor = "#FAF6EF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1A1A1A"

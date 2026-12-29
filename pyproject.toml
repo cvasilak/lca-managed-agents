@@ -9,3 +9,8 @@ dependencies = [
     "langchain-core>=1.5.3",
     "httpx",
 ]
+
+[dependency-groups]
+dev = [
+    "streamlit>=1.69.0",
+]
