@@ -4,7 +4,7 @@ from middleware.brand_lint import brand_lint
 from tools.brand import get_brand
 from tools.data import get_weekly_metrics
 from tools.schedules import cancel_schedule, create_schedule, list_schedules
-from tools.slack_tools import choose_concept, publish_design
+from tools.slack_tools import choose_concept, publish_design, share_scheduled_card
 
 agent = define_deep_agent(
     name="design-studio",
@@ -13,6 +13,7 @@ agent = define_deep_agent(
         get_brand,
         publish_design,
         choose_concept,
+        share_scheduled_card,
         get_weekly_metrics,
         create_schedule,
         list_schedules,

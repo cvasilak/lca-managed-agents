@@ -1,7 +1,10 @@
-"""Slack tools (Lab 3). You wire these in, but you don't need to change them.
+"""Slack tools (Lab 3).
 
 - publish_design: posts a finished design's PNG to a public Slack channel. It's
   listed in `interrupt_on` (Lab 1), so a person approves every publish.
+- share_scheduled_card: posts the weekly card's PNG to the request channel. A
+  declared schedule has no Slack thread to reply in, so upload_files isn't
+  available to it. The channel is fixed, so the model can't pick another one.
 - choose_concept: an agent-owned interrupt. It posts its own Slack message with a
   button per concept, then pauses the run until someone clicks. interrupt_on can
   only show Approve and Reject, so a choice needs its own buttons.
@@ -17,20 +20,10 @@ from langsmith import uuid7
 from managed_deepagents import INTERRUPT_CORRELATION_KEY, ManagedDeepAgentRuntime, connections
 
 
-@tool(parse_docstring=True)
-async def publish_design(name: str, caption: str, runtime: ManagedDeepAgentRuntime) -> str:
-    """Publish a finished design to the brand's public channel.
-
-    Only publish when the user asks you to. A person approves every publish.
-
-    Args:
-        name: The design's name, like "launch-card". Its PNG must be at /workspace/out/<name>.png.
-        caption: A short caption to post with the design.
-    """
-    channel_id = os.environ.get("PUBLIC_SLACK_CHANNEL_ID")
-    if not channel_id:
-        return f"Approved {name}. There's no public channel set up yet, so nothing was posted."
-
+async def post_png(
+    name: str, channel_id: str, runtime: ManagedDeepAgentRuntime, caption: str | None = None
+) -> str | None:
+    """Upload a rendered design to a Slack channel. Returns what went wrong, or None."""
     png = (await runtime.backend.adownload_files([f"/workspace/out/{name}.png"]))[0]
     if png.error or png.content is None:
         return f"There's no PNG for {name!r} yet. Render it first."
@@ -48,9 +41,50 @@ async def publish_design(name: str, caption: str, runtime: ManagedDeepAgentRunti
         done = (await client.post(
             "https://slack.com/api/files.completeUploadExternal",
             headers=headers,
-            json={"files": [{"id": upload["file_id"]}], "channel_id": channel_id, "initial_comment": caption},
+            json={
+                "files": [{"id": upload["file_id"]}],
+                "channel_id": channel_id,
+                **({"initial_comment": caption} if caption else {}),
+            },
         )).json()
-    return f"Published {name} to Slack." if done.get("ok") else f"Slack said: {done.get('error')}"
+    return None if done.get("ok") else f"Slack said: {done.get('error')}"
+
+
+@tool(parse_docstring=True)
+async def publish_design(name: str, caption: str, runtime: ManagedDeepAgentRuntime) -> str:
+    """Publish a finished design to the brand's public channel.
+
+    Only publish when the user asks you to. A person approves every publish.
+
+    Args:
+        name: The design's name, like "launch-card". Its PNG must be at /workspace/out/<name>.png.
+        caption: A short caption to post with the design.
+    """
+    channel_id = os.environ.get("PUBLIC_SLACK_CHANNEL_ID")
+    if not channel_id:
+        return f"Approved {name}. There's no public channel set up yet, so nothing was posted."
+
+    error = await post_png(name, channel_id, runtime, caption)
+    return error or f"Published {name} to Slack."
+
+
+@tool(parse_docstring=True)
+async def share_scheduled_card(name: str, runtime: ManagedDeepAgentRuntime) -> str:
+    """Post a finished card's PNG to the team's request channel from a scheduled run.
+
+    Only for scheduled runs that ask for it. In a Slack conversation, use upload_files.
+
+    Args:
+        name: The design's name, like "weekly-stats". Its PNG must be at /workspace/out/<name>.png.
+    """
+    if runtime.channel is not None:
+        return "This is a Slack conversation. Attach the PNG with upload_files instead."
+    channel_id = os.environ.get("REQUEST_SLACK_CHANNEL_ID")
+    if not channel_id:
+        return "REQUEST_SLACK_CHANNEL_ID isn't set, so the PNG wasn't posted."
+
+    error = await post_png(name, channel_id, runtime)
+    return error or f"Posted {name} to the request channel."
 
 
 @tool(parse_docstring=True)
