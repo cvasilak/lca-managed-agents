@@ -1,0 +1,16 @@
+schema_version = "1.3"
+
+[task]
+name = "design-studio/weekly-stat-card"
+description = "Make an accurate, on-brand stat card from the agent's own weekly numbers"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+cpus = 2
+memory_mb = 4096
