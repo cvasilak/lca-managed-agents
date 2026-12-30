@@ -18,7 +18,9 @@ this project. Exact requests and expected results belong in each `Task.md`.
 
 - **No sandbox:** `execute` is missing, so the agent can't render PNGs. Grade the SVG.
 - **Paths:** `/workspace/designs/x.svg` is saved as `/app/workspace/designs/x.svg`.
-- **Slack:** channel IDs aren't in the default `harbor-job.json`, so nothing is posted.
+- **Slack:** `mda evals init` copies every name in `.env` into a new `harbor-job.json`.
+  The Slack channel IDs, webhook secret, and deployment URL were removed by hand, so
+  nothing can be posted. Remove them again if the file is ever recreated.
 - **Notion:** it needs a personal sign-in, so don't build a Task that depends on it.
   Every Task also needs an `identity.json` like the one in `evals/weekly-stat-card/`.
   Without it, the run stops before the first model call.
